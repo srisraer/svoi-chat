@@ -52,163 +52,343 @@ footer form{flex-direction:row;align-items:end;gap:9px}
 .note{font-size:12px;text-align:center;color:var(--mut);margin:7px 0 0}
 .card{background:var(--bg);padding:18px;border-radius:22px;overflow-wrap:anywhere}
 @media(min-width:550px){main{height:min(900px,96vh);margin:2vh auto;border-radius:28px;box-shadow:0 20px 80px #32275b24}}
-</style><main></main><script src="lib.js"></script><script>
+main{--p:#6744ed;--ink:#1d1930;--bg:#f4f3fa;--lime:#d0ff67;font-family:Arial,sans-serif}
+header{padding:16px 18px 12px;gap:9px}
+header h1{font-size:35px;font-weight:900;letter-spacing:-1.6px}
+nav{margin:6px 12px 12px;background:#201c33;border-radius:26px;padding:8px;box-shadow:0 6px 14px #2c224624}
+nav button{color:#d0cbe0;height:52px;gap:4px;font-size:11px}
+nav .active{color:var(--lime)}
+nav .active svg{background:none;box-shadow:none}
+.auth{background:radial-gradient(circle at 88% 0,#e8ffb8,transparent 30%),linear-gradient(#e7dcff,#fff 54%);padding:0 21px 22px}
+.auth h1{font-weight:900;letter-spacing:-3px;font-size:50px}
+.hero{height:clamp(116px,23vh,205px)}
+.auth form{margin-top:16px;gap:10px}
+.switch{background:#211c34;color:#fff;padding:6px;border-radius:20px;display:flex}
+.switch button{flex:1;padding:11px 6px;font-size:15px;border-radius:15px}
+.switch .selected{color:#241546;background:var(--lime)}
+.bar{margin:4px 17px 9px;border-radius:26px}
+.round,.avatar{border-radius:50%;object-fit:cover;flex-shrink:0}
+.rail{display:flex;padding:7px 15px 14px;gap:11px;overflow-x:auto;flex-shrink:0;scrollbar-width:none}
+.rail button{flex-direction:column;gap:6px;font-size:12px;width:66px}
+.rail .line{width:100%}
+.ring{display:grid;place-items:center;width:65px;height:65px;background:linear-gradient(130deg,#7553ff,#ef7aca,#ffb751);border-radius:50%;position:relative}
+.ring>*:first-child{border:3px solid white;border-radius:50%}
+.ring i{background:var(--lime);padding:3px;border-radius:50%;position:absolute;bottom:-1px;right:-1px;color:#1b1529}
+.row{padding:10px 17px;gap:13px}
+.row:hover{background:#faf9ff}
+.tag{background:var(--lime);color:#25194b;border-radius:22px;display:inline-flex;align-items:center;font-size:13px;padding:10px 14px;gap:6px}
+.highlight{background:linear-gradient(125deg,#5734d8,#9760fb);color:white;padding:22px;border-radius:26px;display:grid;justify-items:center;gap:12px;text-align:center}
+.highlight p{color:white}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--p)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px}
+.thread{background:#f1edfc;background-image:radial-gradient(#dcd3f9 1px,transparent 1px);background-size:21px 21px}
+.bubble{display:flow-root;max-width:83%;padding:10px 13px;margin:6px 0}
+.bubble time{float:right;margin:6px 0 0 10px}
+.bubble img{width:100%;max-width:246px;border-radius:13px;display:block;cursor:pointer}
+.bubble b{display:block;font-size:13px;margin-bottom:4px;color:#6744ed}
+.bubble audio{width:100%;min-width:min(205px,54vw);height:45px}
+.bubble.voice{width:80%}
+.bubble.sticker{background:transparent;color:var(--ink);box-shadow:none;display:grid;justify-items:center}
+footer{padding:8px}
+footer form{gap:4px;align-items:center}
+footer form>button{width:38px;height:44px;color:#6045c6}
+footer .send{color:#fff;width:44px}
+textarea{padding:12px}
+.overlay{position:absolute;inset:0;background:#191528f7;color:white;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:18px;text-align:center;overflow:auto}
+.overlay img,.overlay video{max-width:100%;max-height:68vh;border-radius:23px}
+.overlay .circle{position:absolute;right:13px;top:15px;color:black;z-index:4}
+.overlay p{color:white}
+#qr{width:222px;max-width:100%;border-radius:22px}
+#stickers{max-height:200px;overflow:auto}
+#stickers:empty{display:none}
+#stickers button{flex-direction:column;font-size:11px}
+.empty{padding:6vh 24px}
+@media(max-height:550px){.hero,.auth h1,.auth>p{display:none}.auth form{margin-top:10px}}
+@media(max-width:355px){header h1{font-size:26px}header{padding:12px;gap:6px}.circle{width:40px;height:40px}}
+.circle{display:flex;align-items:center;justify-content:center}
+.thread .photo img{max-height:42vh;object-fit:cover}
+.bubble.sticker strong{font-size:17px}
+.highlight h2{max-width:100%;overflow-wrap:anywhere}
+.overlay{overflow-wrap:anywhere}
+button:disabled{opacity:.55}
+</style><input type="file" id="picker" hidden accept="image/*"><main></main><script src="lib.js?v=3"></script><script>
 const $=q=>document.querySelector(q),app=$('main'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const paths={
-chat:'M21 11a9 9 0 0 1-12 8.5L3 21l1.5-5A9 9 0 1 1 21 11M8 11h.1m3.9 0h.1m3.9 0h.1',
-people:'M15 21v-2a6 5 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 4q6 3 0 7M18 15q4 1 3 6',
-user:'M20 21a8 7 0 0 0-16 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
-search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
-back:'M20 12H4m7-7-7 7 7 7',plus:'M12 4v16M4 12h16',send:'M12 20V4m-7 7 7-7 7 7',
-edit:'M14 5l5 5M4 20l5-1L21 7q1-1 0-2l-2-2q-1-1-2 0L5 15z',
-mail:'M5 4h14q3 0 3 3v10q0 3-3 3H5q-3 0-3-3V7q0-3 3-3M3 6l9 7 9-7',
-lock:'M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2M8 10V7a4 4 0 1 1 8 0v3M12 15v2',
-phone:'M8 2h8q3 0 3 3v14q0 3-3 3H8q-3 0-3-3V5q0-3 3-3M11 18h2'}
-function icon(k,n=22){return '<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'}
 const colors=['#d9ceff','#ffdbb0','#cbefef','#ffd2df','#dcf7a7','#c8ddff','#ffe995']
 function face(i,n=56){i=i%7;return `<svg width="${n}" height="${n}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="${colors[i]}"/><g transform="rotate(${i%2?9:-9} 32 32)"><path fill="${['#7655ee','#ff8645','#299f9b','#fa7098','#83bf32','#508ff9','#f6a812'][i]}" d="${['M10 40L14 10L28 21L48 12L54 40Q54 55 32 55T10 40','M15 30A10 10 0 1 1 28 19H37A10 10 0 1 1 50 30Q60 54 32 54T15 30','M10 49Q8 10 32 10T54 49L45 44L38 53L30 45L21 53Z','M32 55Q-4 32 14 18Q24 10 32 23Q44 8 53 22Q62 34 32 55','M9 35Q8 11 22 14L32 20Q51 2 55 35Q59 54 32 54T9 35','M11 40A21 21 0 1 1 53 40Q51 55 32 55T11 40','M32 6L40 22L58 24L45 37L48 55L32 47L16 55L19 37L6 24L24 22Z'][i]}"/><path stroke="#211934" stroke-width="4" stroke-linecap="round" d="M24 30v5m16-5v5M29 40q3 4 6 0" fill="none"/></g></svg>`}
 const hero=`<svg class="hero" viewBox="0 0 330 195"><g fill="#6851ee"><path d="M55 45q17 0 17-20q0 20 17 20q-17 0-17 20q0-20-17-20M265 148q12 0 12-15q0 15 12 15q-12 0-12 15q0-15-12-15"/><circle cx="36" cy="113" r="5"/></g><g transform="rotate(-12 135 100)"><path fill="#6752ed" d="M134 38C40 38 44 131 88 146L77 173L126 156C221 164 232 38 134 38"/><path d="M102 84v13m34-13v13m-29 13q12 13 24 0" stroke="white" fill="none" stroke-width="8" stroke-linecap="round"/></g><g transform="rotate(12 215 88)"><path fill="#d2fb78" d="M212 29C290 29 289 101 256 115L264 138L224 125C137 132 137 29 212 29"/><path d="M199 70v10m36-10v10M206 88q10 12 21 0" stroke="#26233c" fill="none" stroke-width="7" stroke-linecap="round"/></g><path stroke="#fa779b" stroke-width="6" stroke-linecap="round" d="M277 40l13-10m-9 24 15-1m-32-25 4-12"/></svg>`
 function field(key,type,hint,ic,required=true,val=''){return `<label>${icon(ic,20)}<input name="${key}" aria-label="${hint}" type="${type}" placeholder="${hint}" value="${esc(val)}" maxlength="${key==='nick'?36:128}" ${required?'required':''}></label>`}
-function auth(r){
- me=null;reg=r;screen='auth'
- app.innerHTML=`<div class="auth scroll">${hero}<h1>Свои</h1><p>Чаты для близких друзей</p><form id="login"><div class="tabs"><button type="button" class="${r?'':'on'}" onclick="auth(false)">Вход</button><button type="button" class="${r?'on':''}" onclick="auth(true)">Регистрация</button></div>
- ${r?field('nick','text','Как тебя зовут?','user'):''}${field('email','email','Электронная почта','mail')}${field('pass','password',r?'Пароль от 8 символов':'Пароль','lock')}
- ${r?field('code','text','Код регистрации','lock'):''}<div class="error"></div><button class="primary">${r?'Создать аккаунт':'Войти'}</button><p class="note">Свои · 0.2 · Почта служит логином без подтверждения.<br>Восстановление пароля пока недоступно.</p></form></div>`
-}
-const nav=()=>'<nav>'+[['chats','chat','Чаты'],['contacts','people','Контакты'],['profile','user','Профиль']].map(([id,k,title])=>`<button onclick="go('${id}')" class="${screen===id?'active':''}">${icon(k,24)}${title}</button>`).join('')+'</nav>'
-const back=`<button class="circle" aria-label="Назад" onclick="backApp()">${icon('back')}</button>`
-const msgs=id=>db.messages.filter(m=>m.from===id&&m.to===me.id||m.to===id&&m.from===me.id)
 function stamp(t){return new Date(t).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})}
 function date(t){let d=new Date(t),now=new Date();if(now.toDateString()===d.toDateString())return 'Сегодня';now.setDate(now.getDate()-1);return d.toDateString()===now.toDateString()?'Вчера':d.toLocaleDateString('ru',{day:'numeric',month:'short'})}
-function go(s){
- screen=s
- if(s==='profile'){
- app.innerHTML=`<header><h1>Профиль</h1></header><div class="scroll stack pad"><div class="stack card" style="align-items:center;text-align:center">${face(me.i,96)}<h2>${esc(me.name)}</h2><p style="max-width:100%">${esc(me.email||'Демоаккаунт')}<br>${esc(me.phone||'')}</p><button class="pill" onclick="edit(true)">Изменить профиль</button></div>
- <div class="stack pad"><b>Мой код друга</b><p style="user-select:all;color:#5440cd">${me.invite}</p><button class="soft" onclick="copyCode()">Скопировать код</button><p>Передай его другу после регистрации. По этому коду тебя можно добавить в контакты.</p></div><button class="soft" onclick="logout()">Выйти из аккаунта</button></div>${nav()}`;return
- }
- let chat=s==='chats'
- app.innerHTML=`<header><h1>${chat?'Чаты':'Контакты'}</h1><button class="pill" onclick="go('profile')">${'Мой код'}</button><button class="circle primary" aria-label="${chat?'Написать':'Добавить'}" onclick="${chat?"go('contacts')":"edit(false)"}">${icon(chat?'edit':'plus')}</button></header>
- <div class="bar">${icon('search',20)}<input placeholder="${chat?'Поиск по чатам':'Поиск по имени'}" type="search" oninput="list(this.value)"></div><div class="scroll" id="list"></div>${nav()}`
- list('')
-}
-function list(q){
- let chat=screen==='chats'
- let a=me.contacts.map((c,i)=>({c,i,m:msgs(c.id)})).filter(({c,m})=>(!chat||m.length)&&[c.name,c.phone,c.email,...(chat?m.map(x=>x.text):[])].join(' ').toLowerCase().includes(q.trim().toLowerCase()))
- a.sort((a,b)=>chat?b.m[b.m.length-1].t-a.m[a.m.length-1].t:a.c.name.localeCompare(b.c.name,'ru'))
- $('#list').innerHTML=a.map(({c,i,m})=>{
- let last=m[m.length-1],count=m.filter(x=>x.to===me.id&&!x.read).length
- return `<button class="row" onclick="openChat(${i})">${face(c.i)}<span class="grow"><b class="line" style="font-size:17px">${esc(c.name)}</b><span class="sub line">${chat?(last.from===me.id?'<span class="active">Вы: </span>':'')+esc(last.text):esc(c.phone||c.email)}</span></span>${chat?`<small style="text-align:right" class="${count?'active':''}">${date(last.t)==='Сегодня'?stamp(last.t):date(last.t)}<span class="${count?'badge':''}" style="display:block;height:21px">${count||''}</span></small>`:''}</button>`
- }).join('')||`<div class="empty">${face(3,78)}<h2>${q?'Ничего не найдено':chat?'Пока нет чатов':'Добавь друга'}</h2><p>${q?'Попробуй другой запрос':'Добавь друга по коду из его профиля.'}</p><button class="soft" onclick="${chat?"go('contacts')":"edit(false)"}">${chat?'К контактам':'Новый контакт'}</button></div>`
-}
-function openChat(i){
- if(screen!=='thread')prev=screen
- screen='thread';peer=me.contacts[i]
- let m=msgs(peer.id),d=''
- m.forEach(x=>{if(x.to===me.id)x.read=true});save()
- app.innerHTML=`<header style="padding:12px">${back}${face(peer.i,44)}<div class="grow"><b class="line">${esc(peer.name)}</b><small class="line">${esc(peer.phone||peer.email)}</small></div></header>
- <div class="scroll thread">${m.map(x=>{let day=date(x.t),sep=d===day?'':'<div class="day">'+day+'</div>';d=day;return sep+bubble(x)}).join('')||'<div class="day">Начало диалога</div>'}</div>
- <footer><form id="send"><textarea placeholder="Сообщение" rows="1" maxlength="3000" name="msg" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea><button class="send" aria-label="Отправить">${icon('send')}</button></form><div class="note">${'Свои · Личная переписка'}</div></footer>`
- bottom()
-}
-function bubble(m){return `<div class="bubble ${m.from===me.id?'me':''}">${esc(m.text)}<time>${stamp(m.t)}</time></div>`}
-function bottom(){let t=$('.thread');if(t)t.scrollTop=t.scrollHeight}
-window.onresize=bottom
-function backApp(){
- if(screen==='auth'&&reg)auth(false)
- else if(['thread','edit','add'].includes(screen))go(prev)
- else if(['contacts','profile'].includes(screen))go('chats')
- else return false
- return true
-}
 const url='https://gwngzwdsmjsqeqridmts.supabase.co',key='sb_publishable_d2iI65Vq_jgez7m31WM-gw_SSD0gCuJ'
-const sb=supabase.createClient(url,key,{auth:{detectSessionInUrl:false}})
-let db={messages:[]},me,screen,peer,prev,reg=false,channel,seq=0
 async function ok(p){const {error,data}=await p;if(error)throw error;return data}
 async function alias(email){
  let a=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('svoi-v1:'+email.trim().toLowerCase())))
  return 'u'+Array.from(a.slice(0,24),x=>x.toString(16).padStart(2,'0')).join('')+'@login.svoi.invalid'
 }
 function notice(msg){let n=document.createElement('div');n.style.cssText='position:absolute;bottom:80px;left:5%;width:90%;background:#272345;color:white;padding:13px;border-radius:16px;text-align:center;z-index:5';n.textContent=msg;app.append(n);setTimeout(()=>n.remove(),3800)}
+
+let me,tab,room,reg=false,phone=false,contacts=[],groups=[],people={},messages=[],stories=[],channel,sequence=0,stream,rec,scanFrame,mode,watchTimer
+const sb=createClient(url,key,{auth:{detectSessionInUrl:false}})
+const I=icon,btn=(name,action,label,cls='circle')=>`<button type="button" class="${cls}" aria-label="${label}" onclick="${action}">${I(name)}</button>`,back=()=>btn('back','backApp()','Назад'),body=()=>$('.thread')
+const pick=(what)=>{mode=what;$('#picker').value='';$('#picker').click()}
+const pics=new Map()
+function fileTag(path,kind='img',attr=''){return `<${kind} ${attr} data-file="${esc(path)}">${kind==='audio'?'</audio>':''}`}
+async function files(){
+ for(let el of document.querySelectorAll('[data-file]:not([src])')){
+ const path=el.dataset.file
+ if(!pics.has(path))pics.set(path,ok(sb.storage.from('svoi').download(path)).then(blob=>URL.createObjectURL(blob)).catch(()=>{pics.delete(path);return null}))
+ pics.get(path).then(src=>{if(src&&el.isConnected)el.src=src})
+ }
+}
+function avatar(c,n=54){return c?.avatar?fileTag(c.avatar,'img',`class="avatar" width="${n}" height="${n}" alt=""`):c?.members?`<span class="circle" style="background:#d9ff87;width:${n}px;height:${n}px">${I('group',n*.5)}</span>`:face(parseInt(c?.id?.slice(0,4)||'2',16)%7,n)}
+function auth(r=false){
+ const prior=$('#login [name=nick]')?.value||'';reg=r;tab='login'
+ app.innerHTML=`<div class="auth scroll">${hero}<h1>Свои</h1><p>Ближе к своим</p><form id="login"><div class="switch">${['Вход','Регистрация'].map((x,i)=>`<button type="button" class="${i===+reg?'selected':''}" onclick="auth(${!!i})">${x}</button>`).join('')}</div>
+ <div class="tabs">${['Телефон','Почта'].map((x,i)=>`<button type="button" class="${i===+!phone?'on':''}" onclick="phone=${!i};auth(reg)">${x}</button>`).join('')}</div>
+ ${reg?field('nick','text','Твой ник','user',true,prior):''}${phone?field('login','tel','+7 (900) 000-00-00','phone'):field('login','email','Электронная почта','mail')}
+ ${field('pass','password',reg?'Пароль от 8 символов':'Пароль','lock')}<div class="error"></div><button class="primary">${reg?'Создать аккаунт':'Войти'}</button>
+ <p class="note">Вход по паролю без SMS и писем. Принадлежность номера и почты не проверяется. Восстановления пароля пока нет.</p></form></div>`
+}
 async function enter(u){
  let p=await ok(sb.from('svoi_profiles').select().maybeSingle())
  if(!p)p=await ok(sb.from('svoi_profiles').insert({nickname:u.user_metadata.nickname||'Друг'}).select().single())
- me={id:p.id,name:p.nickname,i:5,invite:p.invite,contacts:[],email:localStorage['email'+p.id],phone:localStorage['phone'+p.id]}
- go('chats')
+ me=p;people[p.id]=p;go('chats')
  channel=sb.channel('inbox')
- for(const table of ['svoi_contacts','svoi_messages'])channel.on('postgres_changes',{event:'INSERT',schema:'public',table},sync)
- channel.subscribe(status=>{if(status==='SUBSCRIBED')sync()})
- sync()
+ for(let table of ['svoi_contacts','svoi_groups','svoi_messages','svoi_stories'])channel.on('postgres_changes',{event:'INSERT',schema:'public',table},sync)
+ channel.subscribe(s=>{if(s==='SUBSCRIBED')sync()})
+ await sync()
 }
 async function logout(){
- if(channel)await sb.removeChannel(channel)
+ stop();if(channel)await sb.removeChannel(channel)
  await sb.auth.signOut({scope:'local'})
- ++seq;db.messages=[];peer=null;auth(false)
+ ++sequence;location.reload()
 }
+const all=()=>[...contacts,...groups],other=m=>m.room||(m.sender===me.id?m.recipient:m.sender),msgs=id=>messages.filter(x=>other(x)===id)
 async function sync(){
  if(!me)return
- const step=++seq
+ let n=++sequence
  try{
- let [contacts,rows]=await Promise.all([ok(sb.rpc('svoi_friends')),ok(sb.from('svoi_messages').select().order('id',{ascending:false}).limit(1000))])
- if(step!==seq||!me)return
- me.contacts=contacts.map(c=>({id:c.id,name:c.nickname,i:parseInt(c.id.slice(0,4),16)%7,email:'Друг • '+c.id.slice(0,6)}))
- db.messages=rows.reverse().map(x=>({id:x.id,from:x.sender,to:x.recipient,text:x.body,t:Date.parse(x.sent_at),read:x.id<=Number(localStorage['seen'+me.id+x.sender]||0)}))
- if($('#list'))list($('.bar input').value)
- if(screen==='thread'){
- let m=msgs(peer.id),last=m[m.length-1],t=$('.thread')
- if(last&&t.dataset.last!==String(last.id)){
- t.innerHTML=m.map(bubble).join('');t.dataset.last=last.id;bottom();save()
- }
- }
- }catch(e){if(me)notice('Нет связи с сервером. Повторим автоматически.')}
+ const [p,g,m,s]=await Promise.all([ok(sb.rpc('svoi_people')),ok(sb.from('svoi_groups').select()),ok(sb.from('svoi_messages').select().order('id',{ascending:false}).limit(1000)),ok(sb.from('svoi_stories').select().order('created_at',{ascending:false}).limit(200))])
+ if(n!==sequence)return
+ people=Object.fromEntries(p.map(c=>[c.id,c]));people[me.id]=me
+ contacts=p.filter(c=>c.friend);groups=g.map(x=>({...x,nickname:x.title}));messages=m.reverse();stories=s
+ if($('#list'))list()
+ if(tab==='thread')renderThread()
+ if($('#rail'))rail()
+ }catch(e){notice('Нет связи с сервером. Проверь интернет.')}
 }
-function save(){let m=msgs(peer.id);if(m.length)localStorage['seen'+me.id+peer.id]=m[m.length-1].id}
 window.addEventListener('online',sync)
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})
-setInterval(()=>{if(me&&!document.hidden&&channel?.state!=='joined')sync()},20000)
-function edit(profile){
- prev=screen;screen=profile?'edit':'add'
- app.innerHTML=`<header>${back}<h2>${profile?'Мой профиль':'Новый контакт'}</h2></header><div class="scroll pad"><form id="${screen}">
- ${profile?field('nick','text','Имя','user',true,me.name)+field('phone','tel','+7 (900) 000-00-00','phone',false,me.phone||''):field('code','text','Код друга из профиля','people')}
- <p>${profile?'Номер хранится только на этом устройстве.':'Попроси друга скопировать код из профиля. Вы появитесь в контактах друг у друга.'}</p>
- <div class="error"></div><button class="primary">${profile?'Сохранить':'Добавить'}</button></form></div>`
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else sync()})
+setInterval(()=>{if(me&&!document.hidden){if(channel?.state!=='joined')sync();else if($('#rail'))rail()}},20000)
+function go(t){
+ stop();tab=t
+ const nav=`<nav>${[['chats','chat','Чаты'],['contacts','people','Друзья'],['profile','user','Профиль']].map(([id,k,l])=>`<button class="${tab===id?'active':''}" onclick="go('${id}');sync()">${I(k,23)}${l}</button>`).join('')}</nav>`
+ if(t==='profile'){
+ app.innerHTML=`<header><h1>Профиль</h1>${btn('exit','logout()','Выйти')}</header><div class="scroll stack pad" style="padding-top:0"><div class="highlight">${avatar(me,90)}<h2 style="overflow-wrap:anywhere;max-width:100%">${esc(me.nickname)}</h2><button class="tag" onclick="pick('avatar')">${I('camera',18)} Сменить фото</button></div><form id="profile">${field('nick','text','Ник','at',true,me.nickname)}<button class="soft">Сохранить ник</button></form>
+ <button class="primary" onclick="qr()">${I('qr')} Мой QR-код</button><button class="soft" onclick="pick('story')">Добавить историю</button><p class="note">Свои · 0.3 • ${esc(localStorage['email'+me.id]||'')}</p><button class="soft" onclick="logout()">Выйти из аккаунта</button></div>${nav}`
+ }else{
+ let chat=t==='chats'
+ app.innerHTML=`<header><h1>${chat?'Чаты':'Друзья'}</h1>${btn('qr','qr()','Мой QR-код')}${btn(chat?'edit':'add',chat?"go('contacts')":'addFriend()',chat?'Написать':'Добавить друга','circle primary')}</header>
+ ${chat?'<div class="rail" id="rail"></div>':`<div class="flex" style="padding:4px 17px 14px"><button class="tag" onclick="addFriend()">${I('scan',18)} Добавить</button><button class="pill" style="height:38px" onclick="createGroup()">${I('group',18)} Группа</button></div>`}
+ <div class="bar">${I('search',20)}<input type="search" placeholder="${chat?'Поиск по чатам':'Поиск друзей'}" oninput="list()"></div><div class="scroll" id="list"></div>${nav}`
+ if(chat)rail();list()
+ }
+ files()
+}
+function rail(){
+ stories=stories.filter(s=>Date.parse(s.created_at)+86400000>Date.now())
+ $('#rail').innerHTML=`<button onclick="pick('story')"><span class="ring">${avatar(me,60)}<i>${I('plus',15)}</i></span>История</button>`+stories.map((s,i)=>`<button onclick="watch(${i})"><span class="ring">${fileTag(s.media,'img','class="avatar" width="60" height="60"')}</span><span class="line">${esc(people[s.author]?.nickname||'Друг')}</span></button>`).join('')+`<button onclick="createGroup()"><span class="circle" style="width:65px;height:65px;background:#eae5ff;color:#633fda">${I('group',29)}</span>Группа</button><button onclick="addFriend()"><span class="circle" style="width:65px;height:65px;background:#ecffc3">${I('scan',28)}</span>QR друга</button>`
+ files()
+}
+function list(){
+ let chat=tab==='chats',q=$('.bar input').value.trim().toLowerCase()
+ let rows=(chat?all():contacts).map(c=>({c,m:msgs(c.id)})).filter(({c,m})=>(!chat||m.length||c.members)&&[c.nickname,...(chat?m.map(x=>x.body):[])].join(' ').toLowerCase().includes(q))
+ rows.sort((a,b)=>chat?(b.m.at(-1)?.id||0)-(a.m.at(-1)?.id||0):a.c.nickname.localeCompare(b.c.nickname,'ru'))
+ $('#list').innerHTML=rows.map(({c,m})=>{
+ const last=m.at(-1),count=m.filter(x=>x.sender!==me.id&&x.id>Number(localStorage[me.id+c.id]||0)).length,t=last&&new Date(last.sent_at)
+ return `<button class="row" onclick="openChat('${c.id}')">${avatar(c)}<span class="grow"><b class="line" style="font-size:17px">${esc(c.nickname)}</b><span class="line sub">${chat?(last?(last.sender===me.id?'Вы: ':'')+esc(last.body):'Новая группа'):'Написать сообщение'}</span></span>${chat&&last?`<small>${date(t)==='Сегодня'?stamp(t):date(t)}${count?`<div class="badge">${count}</div>`:''}</small>`:I('chat',18)}</button>`
+ }).join('')||`<div class="empty">${face(chat?0:4,82)}<h2>${q?'Ничего не найдено':chat?'С кем поболтаем?':'Добавь своих'}</h2><p>${q?'Попробуй другой запрос':'Открой QR-код друга или выбери его из галереи.'}</p><button class="soft" onclick="addFriend()">${I('scan')} Добавить друга</button></div>`
+ files()
+}
+function qr(){
+ tab='qr'
+ app.innerHTML=`<header>${back}<h2>Мой QR-код</h2></header><div class="scroll stack pad"><div class="highlight"><h2>${esc(me.nickname)}</h2><canvas id="qr"></canvas><p>Покажи другу, чтобы добавить друг друга</p></div><div class="card" style="user-select:all">${me.invite}</div><button class="soft" onclick="copyCode()">${I('copy')} Скопировать код</button><button class="primary" onclick="addFriend()">Сканировать QR друга</button></div>`
+ QR.toCanvas($('#qr'),'svoi:'+me.invite,{width:500,margin:4,color:{dark:'#211936'}})
+}
+function addFriend(){
+ tab='add'
+ app.innerHTML=`<header>${back}<h2>Добавить друга</h2></header><div class="scroll stack pad"><button class="primary" onclick="scan()">${I('scan')} Сканировать QR</button><button class="soft" onclick="pick('qr')">${I('image')} QR из галереи</button><form id="friend">${field('code','text','Или вставь код друга','qr')}<button class="primary">Добавить</button></form><button class="soft" onclick="qr()">Мой QR-код</button></div>`
+}
+function createGroup(){
+ tab='group'
+ app.innerHTML=`<header>${back}<h2>Новая группа</h2></header><form id="group" class="scroll pad">${field('title','text','Название группы','group')}<p>Выбери друзей</p>${contacts.map(c=>`<label>${avatar(c,38)}<b class="grow line">${esc(c.nickname)}</b><input type="checkbox" name="member" value="${c.id}"></label>`).join('')||'<button type="button" class="soft" onclick="addFriend()">Добавить друга</button>'}<button class="primary">Создать группу</button></form>`;files()
+}
+
+
+const phrases=['Привет!','Огонь','Жду…','Люблю','Го!','Жиза','Топ!','Мяу','Ха-ха','Бу!','Обнял','Чилл','Упс','Ура!']
+function sticker(i,n){return `<div style="display:grid;justify-items:center;gap:3px;transform:rotate(${i%2?6:-5}deg)">${face(i,n)}<strong style="background:#211c34;color:white;padding:3px 7px;border-radius:12px">${phrases[i]}</strong></div>`}
+function openChat(id){
+ stop();room=all().find(c=>c.id===id);if(!room)return go('chats')
+ tab='thread'
+ app.innerHTML=`<header style="padding:10px">${back()}${avatar(room,44)}<div class="grow"><b class="line">${esc(room.nickname)}</b><small class="line">${room.members?'Участники • '+room.members.length:'Личный чат'}</small></div>${room.members?btn('people','members()','Участники'):''}</header><div class="scroll thread"></div><footer><div id="stickers"></div><form id="send">${btn('image',"pick('photo')",'Фото','')}${btn('sticker','stickers()','Стикеры','')}<textarea name="msg" placeholder="Сообщение" maxlength="3000" rows="1" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea>${btn('mic','voice()','Голосовое','')}<button class="send" aria-label="Отправить">${I('up')}</button></form></footer>`
+ renderThread();files()
+}
+function members(){overlay(`<h2>В группе</h2>`+room.members.map(id=>`<div class="flex">${avatar(people[id],40)}${esc(people[id]?.nickname||'Друг')}</div>`).join(''));files()}
+function renderThread(){
+ let m=msgs(room.id),t=body(),last=m.at(-1)?.id||0
+ if(t.dataset.last===String(last))return
+ const playing=t.querySelector('audio:not([paused])')
+ if(playing&&!playing.paused){playing.onended=()=>renderThread();playing.onpause=()=>{if(t.isConnected)renderThread()};return}
+ t.dataset.last=last;localStorage[me.id+room.id]=last
+ let day=''
+ t.innerHTML=m.map(x=>{
+ const mine=x.sender===me.id,d=date(new Date(x.sent_at)),sep=day!==d?`<div class="day">${d}</div>`:'';day=d
+ let content=esc(x.body)
+ if(x.kind==='photo'&&x.media)content=fileTag(x.media,'img','alt="Фото" onclick="zoom(this)"')
+ if(x.kind==='voice'&&x.media)content=fileTag(x.media,'audio','controls preload="metadata"')
+ if(x.kind==='sticker')content=sticker(Math.max(0,phrases.indexOf(x.body.slice(8))),100)
+ return sep+`<div class="bubble ${x.kind} ${mine?'me':''}">${!mine&&room.members?`<b>${esc(people[x.sender]?.nickname||'Друг')}</b>`:''}${content}<time>${stamp(new Date(x.sent_at))}</time></div>`
+ }).join('')||'<div class="day">Начало диалога</div>'
+ t.querySelectorAll('img').forEach(el=>el.onload=()=>{t.scrollTop=t.scrollHeight})
+ files();t.scrollTop=t.scrollHeight
+}
+function stickers(){let d=$('#stickers');d.innerHTML=d.innerHTML?'':`<div class="grid">${phrases.map((s,i)=>`<button onclick="post('sticker','Стикер: '+phrases[${i}]);stickers()">${sticker(i,50)}</button>`).join('')}</div>`}
+async function post(kind,text,media=null,to=room){
+ try{
+ await ok(sb.from('svoi_messages').insert({[to.members?'room':'recipient']:to.id,kind,body:text,media}))
+ await sync();return true
+ }catch{notice('Не отправлено. Проверь интернет.');return false}
+}
+function stop(){
+ cancelAnimationFrame(scanFrame);clearTimeout(watchTimer)
+ if(rec&&rec.state==='recording'){rec.onstop=null;rec.stop()}
+ rec=null;stream?.getTracks().forEach(t=>t.stop());stream=null
+ $('.overlay')?.remove()
+}
+function overlay(html){
+ stop();app.insertAdjacentHTML('beforeend',`<div class="overlay">${btn('x','stop()','Закрыть')}${html}</div>`)
+ return $('.overlay')
+}
+function zoom(img){if(img.src.startsWith('blob:'))overlay(`<img src="${img.src}">`)}
+function watch(i){
+ let s=stories[i];if(!s||Date.parse(s.created_at)+86400000<Date.now())return rail()
+ overlay(`<h2>${esc(people[s.author]?.nickname||'Друг')}</h2>${fileTag(s.media,'img','alt="История"')}<p>${stamp(new Date(s.created_at))}</p><button class="tag" onclick="${stories[i+1]?`watch(${i+1})`:'stop()'}">${stories[i+1]?'Дальше':'Закрыть'}</button>`)
+ files();watchTimer=setTimeout(stop,Math.min(15000,Date.parse(s.created_at)+86400000-Date.now()))
+}
+function readQR(img){
+ const scale=Math.min(1,1000/(img.videoWidth||img.width)),c=document.createElement('canvas')
+ c.width=(img.videoWidth||img.width)*scale;c.height=(img.videoHeight||img.height)*scale
+ if(!c.width||!c.height)return
+ const ctx=c.getContext('2d');ctx.drawImage(img,0,0,c.width,c.height)
+ return decode(ctx.getImageData(0,0,c.width,c.height).data,c.width,c.height)?.data
+}
+function found(code){
+ if(!/^svoi:[a-f0-9-]{36}$/.test(code))return notice('Нужен QR-код из профиля «Свои»')
+ stop();$('#friend input').value=code.slice(5);notice('Код распознан. Нажми «Добавить».')
+}
+async function scan(){
+ let pane=overlay('<video autoplay muted playsinline></video><p>Наведи камеру на QR-код друга</p>')
+ try{
+ let s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}})
+ if(!pane.isConnected)return s.getTracks().forEach(t=>t.stop())
+ stream=s;const v=$('video');v.srcObject=s;await v.play()
+ let last=0
+ function frame(t){if(!pane.isConnected)return;if(t-last>240){last=t;const val=readQR(v);if(val?.startsWith('svoi:'))return found(val)}scanFrame=requestAnimationFrame(frame)}
+ frame(0)
+ }catch{stop();notice('Камера недоступна. Выбери QR из галереи.')}
+}
+async function upload(blob){
+ if(blob.size>3145728)throw Error('size')
+ const path=me.id+'/'+crypto.randomUUID()
+ await ok(sb.storage.from('svoi').upload(path,blob,{contentType:blob.type}))
+ return path
+}
+async function voice(){
+ const target=room,pane=overlay('<p>Подключаю микрофон…</p>')
+ try{
+ let s=await navigator.mediaDevices.getUserMedia({audio:true})
+ if(!pane.isConnected)return s.getTracks().forEach(t=>t.stop())
+ stream=s;rec=new MediaRecorder(s,{audioBitsPerSecond:48000})
+ let parts=[],start=Date.now(),type=rec.mimeType.split(';')[0]
+ rec.ondataavailable=e=>parts.push(e.data)
+ rec.onstop=async()=>{
+ const blob=new Blob(parts,{type:type||parts[0]?.type.split(';')[0]||'audio/webm'})
+ stop()
+ if(!blob.size||Date.now()-start<500)return notice('Слишком короткая запись')
+ try{notice('Отправляю голосовое…');await post('voice','Голосовое сообщение',await upload(blob),target)}catch{notice('Не удалось загрузить запись')}
+ }
+ rec.start()
+ pane.querySelector('p').outerHTML=`${I('mic',55)}<h2 id="timer">Запись</h2><p>До 60 секунд. Крестик отменяет запись.</p><button class="tag" onclick="finishVoice()">${I('send')} Отправить</button>`
+ function tick(){if(!rec||rec.state!=='recording')return;let n=Math.floor((Date.now()-start)/1000);$('#timer').textContent='Запись • '+n+' с';if(n>=60)finishVoice();else watchTimer=setTimeout(tick,250)}
+ tick()
+ }catch{stop();notice('Проверь разрешение на микрофон')}
+}
+function finishVoice(){if(rec?.state==='recording')rec.stop()}
+$('#picker').onchange=async e=>{
+ const file=e.target.files[0],what=mode,target=room
+ if(!file)return
+ try{
+ const img=await createImageBitmap(file)
+ if(what==='qr'){found(readQR(img));img.close();return}
+ let c=document.createElement('canvas'),s=Math.min(1,(what==='avatar'?420:1440)/Math.max(img.width,img.height))
+ c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);img.close()
+ let blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.8))
+ const pane=overlay(`<img alt="Предпросмотр"><p>${what==='story'?'Историю увидят друзья в течение 24 часов':what==='avatar'?'Новое фото профиля':'Фото для '+esc(target.nickname)}</p><button class="tag">${what==='story'?'Опубликовать':what==='avatar'?'Сохранить':'Отправить'}</button>`)
+ const preview=URL.createObjectURL(blob);pane.querySelector('img').onload=()=>URL.revokeObjectURL(preview);pane.querySelector('img').src=preview
+ pane.querySelector('.tag').onclick=async()=>{
+ stop();notice('Загружаю фото…')
+ try{
+ const path=await upload(blob)
+ if(what==='avatar'){await ok(sb.from('svoi_profiles').update({avatar:path}).eq('id',me.id));me.avatar=path;go('profile')}
+ else if(what==='story'){await ok(sb.from('svoi_stories').insert({media:path}));go('chats');await sync()}
+ else await post('photo','Фотография',path,target)
+ }catch{notice('Ошибка загрузки. Попробуй другое фото.')}
+ }
+ }catch{notice('Не получилось открыть фото')}
+}
+function backApp(){
+ if($('.overlay'))stop()
+ else if(tab==='login'&&reg)auth(false)
+ else if(tab==='login'||tab==='chats')return false
+ else if(tab==='add'||tab==='group')go('contacts')
+ else go('chats')
+ return true
 }
 document.onsubmit=async e=>{
- e.preventDefault()
- const f=e.target
- if(f.busy)return
- let {email,pass,nick,code,msg,phone}=Object.fromEntries(new FormData(f))
- const btn=f.querySelector('.primary,.send'),fail=t=>{let el=f.querySelector('.error');if(el)el.textContent=t;else notice(t)}
- f.busy=true;btn.disabled=true;btn.style.opacity='.45'
+ e.preventDefault();const f=e.target;if(f.busy)return
+ const data=new FormData(f);let {login,nick,pass,code,title,msg}=Object.fromEntries(data)
+ let fail=t=>{if(f.querySelector('.error'))f.querySelector('.error').textContent=t;else notice(t)}
+ f.busy=true;const b=f.querySelector('button:not([type=button])');if(b)b.disabled=true
  try{
+ if(nick!==undefined&&!nick.trim())return fail('Введи ник')
  if(f.id==='login'){
- const login=await alias(email)
+ login=login.trim().toLowerCase()
+ if(phone){
+ login=login.replace(/[ ()-]/g,'').replace(/^8/,'+7').replace(/^7/,'+7')
+ if(!/^\+7[3489]\d{9}$/.test(login))return fail('Введи российский номер с +7')
+ }else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(login))return fail('Проверь почту')
+ const email=await alias(login)
  if(reg){
- if(pass.length<8||!nick.trim())return fail('Введи имя и пароль от 8 символов')
- let r=await fetch(url+'/functions/v1/svoi-register',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({login,password:pass,nickname:nick.trim(),code:code.trim().toLowerCase()})})
- if(!r.ok)return fail(r.status===409?'Почта занята или пароль не принят':r.status>=500?'Сервис временно недоступен':'Проверь код регистрации. Каждый код действует один раз.')
+ if(pass.length<8)return fail('Пароль от 8 символов')
+ let r=await fetch(url+'/functions/v1/svoi-register',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({login:email,password:pass,nickname:nick.trim()})})
+ if(!r.ok)return fail(r.status===409?'Логин занят или пароль не принят':r.status===429?'Слишком много регистраций. Попробуй позже.':'Ошибка регистрации. Повтори позже.')
  }
- const {user}=await ok(sb.auth.signInWithPassword({email:login,password:pass}))
- localStorage['email'+user.id]=email.trim()
- await enter(user)
- }else if(f.id==='add'){
- let id=await ok(sb.rpc('svoi_add',{code:code.trim()}))
- await sync()
- let i=me.contacts.findIndex(c=>c.id===id)
- go('contacts');if(i>=0)openChat(i)
- }else if(f.id==='edit'){
- phone=phone.replace(/[ ()-]/g,'').replace(/^8/,'+7')
- if(phone&&!/^\+7[3489]\d{9}$/.test(phone))return fail('Проверь номер телефона')
- await ok(sb.from('svoi_profiles').update({nickname:nick.trim()}).eq('id',me.id))
- me.name=nick.trim();me.phone=phone;localStorage['phone'+me.id]=phone;go('profile')
- }else if(msg.trim()){
- let to=peer.id
- await ok(sb.from('svoi_messages').insert({recipient:to,body:msg.trim()}))
- if(f.isConnected&&f.msg.value===msg){f.reset();f.msg.style.height='auto';f.msg.focus()}
- await sync()
- }
- }catch(err){fail(err.code==='invalid_credentials'?'Проверь почту и пароль':f.id==='add'?'Проверь код друга и подключение к сети':'Не удалось выполнить запрос. Проверь интернет и повтори.')}
- finally{f.busy=false;btn.disabled=false;btn.style.opacity='1'}
+ const {user}=await ok(sb.auth.signInWithPassword({email,password:pass}))
+ localStorage['email'+user.id]=login;await enter(user)
+ }else if(f.id==='friend'){
+ const id=await ok(sb.rpc('svoi_add',{code:code.trim().replace(/^svoi:/,'')}));await sync();openChat(id)
+ }else if(f.id==='group'){
+ const members=[me.id,...data.getAll('member')]
+ if(!title.trim()||title.length>45||members.length<2||members.length>50)return fail('Название до 45 символов и от 1 до 49 друзей')
+ const g=await ok(sb.from('svoi_groups').insert({title:title.trim(),members}).select().single());await sync();if(!all().some(c=>c.id===g.id))groups.unshift({...g,nickname:g.title});openChat(g.id)
+ }else if(f.id==='profile'){
+ await ok(sb.from('svoi_profiles').update({nickname:nick.trim()}).eq('id',me.id));me.nickname=nick.trim();go('profile');notice('Ник обновлён')
+ }else if(msg?.trim()&&await post('text',msg.trim())&&f.isConnected&&f.msg.value===msg){f.reset();f.msg.style.height='auto';f.msg.focus()}
+ }catch(err){fail(err.code==='invalid_credentials'?'Проверь логин и пароль':f.id==='friend'?'Проверь код друга':'Не удалось выполнить запрос. Проверь интернет.')}
+ finally{f.busy=false;if(b)b.disabled=false}
 }
+
+
 async function boot(){
  try{const {session}=await ok(sb.auth.getSession());if(session)return await enter(session.user);auth(false)}
  catch{auth(false);notice('Не удалось восстановить сеанс. Войди снова.')}
