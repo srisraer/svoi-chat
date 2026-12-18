@@ -1,0 +1,218 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Свои</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#221f36;--mut:#76748b;--p:#6550ed;--bg:#f6f5fb;--line:#efedf6}
+body{margin:0;color:var(--ink);background:#dedbed;font:16px Arial,sans-serif}
+main{max-width:510px;margin:auto;height:100vh;height:100dvh;background:white;display:flex;flex-direction:column;position:relative;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit;border:0;background:none;min-width:0}
+button{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:0;font-weight:600;flex-shrink:0}
+button:active{opacity:.65}input,textarea{outline:none;width:100%;padding:0}input::placeholder,textarea::placeholder{color:#89879d}
+svg{display:block;flex-shrink:0}h1,h2,p{margin:0}h1{font-size:33px;letter-spacing:-1.3px}p{line-height:1.45;color:var(--mut);font-size:15px}
+header,.flex,.row,nav,label,.bar{display:flex;align-items:center;gap:12px}
+header{padding:20px 20px 14px}header h1,.grow{flex:1;min-width:0}
+.circle{width:44px;height:44px;border-radius:50%;background:var(--bg)}
+.primary,.send{color:white;background:var(--p)}
+ .primary:not(.circle),.soft{width:100%;padding:17px;border-radius:18px;font-size:16px}
+.soft,.pill{color:var(--p);background:#efecff}
+.scroll{overflow:auto;flex:1;min-height:0;scrollbar-width:none}
+.pad{padding:20px}
+label,.bar{border-radius:16px;background:var(--bg);padding:15px;color:var(--mut)}
+label input,.bar input{color:var(--ink)}
+.bar{margin:0 20px 10px;padding:12px 15px}
+.row{width:100%;text-align:left;padding:11px 20px;justify-content:flex-start;font-weight:400}
+.line{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+small,.sub{color:var(--mut);font-size:13px;font-weight:400}
+.sub{font-size:15px;margin-top:6px;line-height:19px}
+.badge{font-size:12px;background:var(--p);color:white;border-radius:16px;min-width:21px;padding:4px;text-align:center;margin:5px 0 0 auto;width:fit-content}
+nav{border-top:1px solid var(--line);padding:10px 0 13px;gap:0}
+nav button{flex:1;flex-direction:column;font-size:12px;gap:5px;color:var(--mut)}
+.active{color:var(--p)}
+nav .active svg{background:#eeeaff;border-radius:20px;box-shadow:0 0 0 4px #eeeaff,10px 0 0 4px #eeeaff,-10px 0 0 4px #eeeaff}
+.pill{padding:7px 11px;font-size:12px;border-radius:20px}
+.tabs{padding:4px;background:var(--bg);display:flex;border-radius:17px}
+.tabs button{flex:1;padding:12px 4px;border-radius:14px;color:var(--mut);font-size:14px}
+.tabs .on{background:white;color:var(--ink);box-shadow:0 2px 6px #30285512}
+form,.stack{display:flex;flex-direction:column;gap:13px}
+.auth{padding:0 25px 20px;text-align:center;background:linear-gradient(#ede9ff,#fff 56%)}
+.auth h1{font-size:44px;margin:-6px 0 3px;letter-spacing:-2px}
+.auth form{margin:22px auto 0;max-width:380px}
+.hero{margin:auto;display:block;width:100%;height:clamp(115px,26vh,250px)}
+.error{color:#b52954;font-size:14px}
+.error:empty{display:none}
+.empty{text-align:center;padding:12vh 25px 25px;display:grid;justify-items:center;gap:14px}
+.thread{background-color:#f1eefc;background-image:radial-gradient(#ded9f3 1px,transparent 1px);background-size:18px 18px;padding:12px 15px}
+.bubble{margin:5px 0;max-width:82%;width:fit-content;padding:10px 13px;border-radius:19px 19px 19px 5px;background:white;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.35;box-shadow:0 1px 2px #33235509}
+.me{margin-left:auto;background:var(--p);color:white;border-radius:19px 19px 5px}
+time{display:inline-block;vertical-align:baseline;font-size:11px;opacity:.72;margin:0 0 0 10px}
+.day{margin:13px auto;background:#ffffffc9;border-radius:20px;padding:6px 12px;width:fit-content;color:#716b8f;font-size:12px}
+footer{padding:10px 12px}
+textarea{background:var(--bg);padding:13px 15px;line-height:20px;border-radius:22px;resize:none;max-height:120px}
+footer form{flex-direction:row;align-items:end;gap:9px}
+.send{width:46px;height:46px;border-radius:50%}
+.note{font-size:12px;text-align:center;color:var(--mut);margin:7px 0 0}
+.card{background:var(--bg);padding:18px;border-radius:22px;overflow-wrap:anywhere}
+@media(min-width:550px){main{height:min(900px,96vh);margin:2vh auto;border-radius:28px;box-shadow:0 20px 80px #32275b24}}
+</style><main></main><script src="lib.js"></script><script>
+const $=q=>document.querySelector(q),app=$('main'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const paths={
+chat:'M21 11a9 9 0 0 1-12 8.5L3 21l1.5-5A9 9 0 1 1 21 11M8 11h.1m3.9 0h.1m3.9 0h.1',
+people:'M15 21v-2a6 5 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 4q6 3 0 7M18 15q4 1 3 6',
+user:'M20 21a8 7 0 0 0-16 0M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
+back:'M20 12H4m7-7-7 7 7 7',plus:'M12 4v16M4 12h16',send:'M12 20V4m-7 7 7-7 7 7',
+edit:'M14 5l5 5M4 20l5-1L21 7q1-1 0-2l-2-2q-1-1-2 0L5 15z',
+mail:'M5 4h14q3 0 3 3v10q0 3-3 3H5q-3 0-3-3V7q0-3 3-3M3 6l9 7 9-7',
+lock:'M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2M8 10V7a4 4 0 1 1 8 0v3M12 15v2',
+phone:'M8 2h8q3 0 3 3v14q0 3-3 3H8q-3 0-3-3V5q0-3 3-3M11 18h2'}
+function icon(k,n=22){return '<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'}
+const colors=['#d9ceff','#ffdbb0','#cbefef','#ffd2df','#dcf7a7','#c8ddff','#ffe995']
+function face(i,n=56){i=i%7;return `<svg width="${n}" height="${n}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="${colors[i]}"/><g transform="rotate(${i%2?9:-9} 32 32)"><path fill="${['#7655ee','#ff8645','#299f9b','#fa7098','#83bf32','#508ff9','#f6a812'][i]}" d="${['M10 40L14 10L28 21L48 12L54 40Q54 55 32 55T10 40','M15 30A10 10 0 1 1 28 19H37A10 10 0 1 1 50 30Q60 54 32 54T15 30','M10 49Q8 10 32 10T54 49L45 44L38 53L30 45L21 53Z','M32 55Q-4 32 14 18Q24 10 32 23Q44 8 53 22Q62 34 32 55','M9 35Q8 11 22 14L32 20Q51 2 55 35Q59 54 32 54T9 35','M11 40A21 21 0 1 1 53 40Q51 55 32 55T11 40','M32 6L40 22L58 24L45 37L48 55L32 47L16 55L19 37L6 24L24 22Z'][i]}"/><path stroke="#211934" stroke-width="4" stroke-linecap="round" d="M24 30v5m16-5v5M29 40q3 4 6 0" fill="none"/></g></svg>`}
+const hero=`<svg class="hero" viewBox="0 0 330 195"><g fill="#6851ee"><path d="M55 45q17 0 17-20q0 20 17 20q-17 0-17 20q0-20-17-20M265 148q12 0 12-15q0 15 12 15q-12 0-12 15q0-15-12-15"/><circle cx="36" cy="113" r="5"/></g><g transform="rotate(-12 135 100)"><path fill="#6752ed" d="M134 38C40 38 44 131 88 146L77 173L126 156C221 164 232 38 134 38"/><path d="M102 84v13m34-13v13m-29 13q12 13 24 0" stroke="white" fill="none" stroke-width="8" stroke-linecap="round"/></g><g transform="rotate(12 215 88)"><path fill="#d2fb78" d="M212 29C290 29 289 101 256 115L264 138L224 125C137 132 137 29 212 29"/><path d="M199 70v10m36-10v10M206 88q10 12 21 0" stroke="#26233c" fill="none" stroke-width="7" stroke-linecap="round"/></g><path stroke="#fa779b" stroke-width="6" stroke-linecap="round" d="M277 40l13-10m-9 24 15-1m-32-25 4-12"/></svg>`
+function field(key,type,hint,ic,required=true,val=''){return `<label>${icon(ic,20)}<input name="${key}" aria-label="${hint}" type="${type}" placeholder="${hint}" value="${esc(val)}" maxlength="${key==='nick'?36:128}" ${required?'required':''}></label>`}
+function auth(r){
+ me=null;reg=r;screen='auth'
+ app.innerHTML=`<div class="auth scroll">${hero}<h1>Свои</h1><p>Чаты для близких друзей</p><form id="login"><div class="tabs"><button type="button" class="${r?'':'on'}" onclick="auth(false)">Вход</button><button type="button" class="${r?'on':''}" onclick="auth(true)">Регистрация</button></div>
+ ${r?field('nick','text','Как тебя зовут?','user'):''}${field('email','email','Электронная почта','mail')}${field('pass','password',r?'Пароль от 8 символов':'Пароль','lock')}
+ ${r?field('code','text','Код регистрации','lock'):''}<div class="error"></div><button class="primary">${r?'Создать аккаунт':'Войти'}</button><p class="note">Свои · 0.2 · Почта служит логином без подтверждения.<br>Восстановление пароля пока недоступно.</p></form></div>`
+}
+const nav=()=>'<nav>'+[['chats','chat','Чаты'],['contacts','people','Контакты'],['profile','user','Профиль']].map(([id,k,title])=>`<button onclick="go('${id}')" class="${screen===id?'active':''}">${icon(k,24)}${title}</button>`).join('')+'</nav>'
+const back=`<button class="circle" aria-label="Назад" onclick="backApp()">${icon('back')}</button>`
+const msgs=id=>db.messages.filter(m=>m.from===id&&m.to===me.id||m.to===id&&m.from===me.id)
+function stamp(t){return new Date(t).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})}
+function date(t){let d=new Date(t),now=new Date();if(now.toDateString()===d.toDateString())return 'Сегодня';now.setDate(now.getDate()-1);return d.toDateString()===now.toDateString()?'Вчера':d.toLocaleDateString('ru',{day:'numeric',month:'short'})}
+function go(s){
+ screen=s
+ if(s==='profile'){
+ app.innerHTML=`<header><h1>Профиль</h1></header><div class="scroll stack pad"><div class="stack card" style="align-items:center;text-align:center">${face(me.i,96)}<h2>${esc(me.name)}</h2><p style="max-width:100%">${esc(me.email||'Демоаккаунт')}<br>${esc(me.phone||'')}</p><button class="pill" onclick="edit(true)">Изменить профиль</button></div>
+ <div class="stack pad"><b>Мой код друга</b><p style="user-select:all;color:#5440cd">${me.invite}</p><button class="soft" onclick="copyCode()">Скопировать код</button><p>Передай его другу после регистрации. По этому коду тебя можно добавить в контакты.</p></div><button class="soft" onclick="logout()">Выйти из аккаунта</button></div>${nav()}`;return
+ }
+ let chat=s==='chats'
+ app.innerHTML=`<header><h1>${chat?'Чаты':'Контакты'}</h1><button class="pill" onclick="go('profile')">${'Мой код'}</button><button class="circle primary" aria-label="${chat?'Написать':'Добавить'}" onclick="${chat?"go('contacts')":"edit(false)"}">${icon(chat?'edit':'plus')}</button></header>
+ <div class="bar">${icon('search',20)}<input placeholder="${chat?'Поиск по чатам':'Поиск по имени'}" type="search" oninput="list(this.value)"></div><div class="scroll" id="list"></div>${nav()}`
+ list('')
+}
+function list(q){
+ let chat=screen==='chats'
+ let a=me.contacts.map((c,i)=>({c,i,m:msgs(c.id)})).filter(({c,m})=>(!chat||m.length)&&[c.name,c.phone,c.email,...(chat?m.map(x=>x.text):[])].join(' ').toLowerCase().includes(q.trim().toLowerCase()))
+ a.sort((a,b)=>chat?b.m[b.m.length-1].t-a.m[a.m.length-1].t:a.c.name.localeCompare(b.c.name,'ru'))
+ $('#list').innerHTML=a.map(({c,i,m})=>{
+ let last=m[m.length-1],count=m.filter(x=>x.to===me.id&&!x.read).length
+ return `<button class="row" onclick="openChat(${i})">${face(c.i)}<span class="grow"><b class="line" style="font-size:17px">${esc(c.name)}</b><span class="sub line">${chat?(last.from===me.id?'<span class="active">Вы: </span>':'')+esc(last.text):esc(c.phone||c.email)}</span></span>${chat?`<small style="text-align:right" class="${count?'active':''}">${date(last.t)==='Сегодня'?stamp(last.t):date(last.t)}<span class="${count?'badge':''}" style="display:block;height:21px">${count||''}</span></small>`:''}</button>`
+ }).join('')||`<div class="empty">${face(3,78)}<h2>${q?'Ничего не найдено':chat?'Пока нет чатов':'Добавь друга'}</h2><p>${q?'Попробуй другой запрос':'Добавь друга по коду из его профиля.'}</p><button class="soft" onclick="${chat?"go('contacts')":"edit(false)"}">${chat?'К контактам':'Новый контакт'}</button></div>`
+}
+function openChat(i){
+ if(screen!=='thread')prev=screen
+ screen='thread';peer=me.contacts[i]
+ let m=msgs(peer.id),d=''
+ m.forEach(x=>{if(x.to===me.id)x.read=true});save()
+ app.innerHTML=`<header style="padding:12px">${back}${face(peer.i,44)}<div class="grow"><b class="line">${esc(peer.name)}</b><small class="line">${esc(peer.phone||peer.email)}</small></div></header>
+ <div class="scroll thread">${m.map(x=>{let day=date(x.t),sep=d===day?'':'<div class="day">'+day+'</div>';d=day;return sep+bubble(x)}).join('')||'<div class="day">Начало диалога</div>'}</div>
+ <footer><form id="send"><textarea placeholder="Сообщение" rows="1" maxlength="3000" name="msg" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"></textarea><button class="send" aria-label="Отправить">${icon('send')}</button></form><div class="note">${'Свои · Личная переписка'}</div></footer>`
+ bottom()
+}
+function bubble(m){return `<div class="bubble ${m.from===me.id?'me':''}">${esc(m.text)}<time>${stamp(m.t)}</time></div>`}
+function bottom(){let t=$('.thread');if(t)t.scrollTop=t.scrollHeight}
+window.onresize=bottom
+function backApp(){
+ if(screen==='auth'&&reg)auth(false)
+ else if(['thread','edit','add'].includes(screen))go(prev)
+ else if(['contacts','profile'].includes(screen))go('chats')
+ else return false
+ return true
+}
+const url='https://gwngzwdsmjsqeqridmts.supabase.co',key='sb_publishable_d2iI65Vq_jgez7m31WM-gw_SSD0gCuJ'
+const sb=supabase.createClient(url,key,{auth:{detectSessionInUrl:false}})
+let db={messages:[]},me,screen,peer,prev,reg=false,channel,seq=0
+async function ok(p){const {error,data}=await p;if(error)throw error;return data}
+async function alias(email){
+ let a=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('svoi-v1:'+email.trim().toLowerCase())))
+ return 'u'+Array.from(a.slice(0,24),x=>x.toString(16).padStart(2,'0')).join('')+'@login.svoi.invalid'
+}
+function notice(msg){let n=document.createElement('div');n.style.cssText='position:absolute;bottom:80px;left:5%;width:90%;background:#272345;color:white;padding:13px;border-radius:16px;text-align:center;z-index:5';n.textContent=msg;app.append(n);setTimeout(()=>n.remove(),3800)}
+async function enter(u){
+ let p=await ok(sb.from('svoi_profiles').select().maybeSingle())
+ if(!p)p=await ok(sb.from('svoi_profiles').insert({nickname:u.user_metadata.nickname||'Друг'}).select().single())
+ me={id:p.id,name:p.nickname,i:5,invite:p.invite,contacts:[],email:localStorage['email'+p.id],phone:localStorage['phone'+p.id]}
+ go('chats')
+ channel=sb.channel('inbox')
+ for(const table of ['svoi_contacts','svoi_messages'])channel.on('postgres_changes',{event:'INSERT',schema:'public',table},sync)
+ channel.subscribe(status=>{if(status==='SUBSCRIBED')sync()})
+ sync()
+}
+async function logout(){
+ if(channel)await sb.removeChannel(channel)
+ await sb.auth.signOut({scope:'local'})
+ ++seq;db.messages=[];peer=null;auth(false)
+}
+async function sync(){
+ if(!me)return
+ const step=++seq
+ try{
+ let [contacts,rows]=await Promise.all([ok(sb.rpc('svoi_friends')),ok(sb.from('svoi_messages').select().order('id',{ascending:false}).limit(1000))])
+ if(step!==seq||!me)return
+ me.contacts=contacts.map(c=>({id:c.id,name:c.nickname,i:parseInt(c.id.slice(0,4),16)%7,email:'Друг • '+c.id.slice(0,6)}))
+ db.messages=rows.reverse().map(x=>({id:x.id,from:x.sender,to:x.recipient,text:x.body,t:Date.parse(x.sent_at),read:x.id<=Number(localStorage['seen'+me.id+x.sender]||0)}))
+ if($('#list'))list($('.bar input').value)
+ if(screen==='thread'){
+ let m=msgs(peer.id),last=m[m.length-1],t=$('.thread')
+ if(last&&t.dataset.last!==String(last.id)){
+ t.innerHTML=m.map(bubble).join('');t.dataset.last=last.id;bottom();save()
+ }
+ }
+ }catch(e){if(me)notice('Нет связи с сервером. Повторим автоматически.')}
+}
+function save(){let m=msgs(peer.id);if(m.length)localStorage['seen'+me.id+peer.id]=m[m.length-1].id}
+window.addEventListener('online',sync)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})
+setInterval(()=>{if(me&&!document.hidden&&channel?.state!=='joined')sync()},20000)
+function edit(profile){
+ prev=screen;screen=profile?'edit':'add'
+ app.innerHTML=`<header>${back}<h2>${profile?'Мой профиль':'Новый контакт'}</h2></header><div class="scroll pad"><form id="${screen}">
+ ${profile?field('nick','text','Имя','user',true,me.name)+field('phone','tel','+7 (900) 000-00-00','phone',false,me.phone||''):field('code','text','Код друга из профиля','people')}
+ <p>${profile?'Номер хранится только на этом устройстве.':'Попроси друга скопировать код из профиля. Вы появитесь в контактах друг у друга.'}</p>
+ <div class="error"></div><button class="primary">${profile?'Сохранить':'Добавить'}</button></form></div>`
+}
+document.onsubmit=async e=>{
+ e.preventDefault()
+ const f=e.target
+ if(f.busy)return
+ let {email,pass,nick,code,msg,phone}=Object.fromEntries(new FormData(f))
+ const btn=f.querySelector('.primary,.send'),fail=t=>{let el=f.querySelector('.error');if(el)el.textContent=t;else notice(t)}
+ f.busy=true;btn.disabled=true;btn.style.opacity='.45'
+ try{
+ if(f.id==='login'){
+ const login=await alias(email)
+ if(reg){
+ if(pass.length<8||!nick.trim())return fail('Введи имя и пароль от 8 символов')
+ let r=await fetch(url+'/functions/v1/svoi-register',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({login,password:pass,nickname:nick.trim(),code:code.trim().toLowerCase()})})
+ if(!r.ok)return fail(r.status===409?'Почта занята или пароль не принят':r.status>=500?'Сервис временно недоступен':'Проверь код регистрации. Каждый код действует один раз.')
+ }
+ const {user}=await ok(sb.auth.signInWithPassword({email:login,password:pass}))
+ localStorage['email'+user.id]=email.trim()
+ await enter(user)
+ }else if(f.id==='add'){
+ let id=await ok(sb.rpc('svoi_add',{code:code.trim()}))
+ await sync()
+ let i=me.contacts.findIndex(c=>c.id===id)
+ go('contacts');if(i>=0)openChat(i)
+ }else if(f.id==='edit'){
+ phone=phone.replace(/[ ()-]/g,'').replace(/^8/,'+7')
+ if(phone&&!/^\+7[3489]\d{9}$/.test(phone))return fail('Проверь номер телефона')
+ await ok(sb.from('svoi_profiles').update({nickname:nick.trim()}).eq('id',me.id))
+ me.name=nick.trim();me.phone=phone;localStorage['phone'+me.id]=phone;go('profile')
+ }else if(msg.trim()){
+ let to=peer.id
+ await ok(sb.from('svoi_messages').insert({recipient:to,body:msg.trim()}))
+ if(f.isConnected&&f.msg.value===msg){f.reset();f.msg.style.height='auto';f.msg.focus()}
+ await sync()
+ }
+ }catch(err){fail(err.code==='invalid_credentials'?'Проверь почту и пароль':f.id==='add'?'Проверь код друга и подключение к сети':'Не удалось выполнить запрос. Проверь интернет и повтори.')}
+ finally{f.busy=false;btn.disabled=false;btn.style.opacity='1'}
+}
+async function boot(){
+ try{const {session}=await ok(sb.auth.getSession());if(session)return await enter(session.user);auth(false)}
+ catch{auth(false);notice('Не удалось восстановить сеанс. Войди снова.')}
+}
+boot()
+
+async function copyCode(){try{await navigator.clipboard.writeText(me.invite);notice("Код скопирован")}catch{notice("Выдели код долгим нажатием")}}</script></html>
