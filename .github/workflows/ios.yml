@@ -1,0 +1,36 @@
+name: Build Svoi iPhone
+on:
+  push:
+    branches: [ios-0.4]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-15
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile arm64 and verify
+        run: |
+          set -eu
+          app=Payload/Svoi.app
+          mkdir -p "$app"
+          cp ios/Info.plist index.html lib.js "$app/"
+          plutil -lint "$app/Info.plist"
+          sips -z 120 120 ios/icon.png --out "$app/Icon60@2x.png"
+          sips -z 180 180 ios/icon.png --out "$app/Icon60@3x.png"
+          sdk="$(xcrun --sdk iphoneos --show-sdk-path)"
+          xcrun --sdk iphoneos swiftc -swift-version 5 -parse-as-library -O -sdk "$sdk" -target arm64-apple-ios16.0 -framework UIKit -framework WebKit ios/Main.swift -o "$app/Svoi"
+          codesign --force --sign - --timestamp=none "$app"
+          codesign --verify --strict --verbose "$app"
+          xcrun vtool -show-build "$app/Svoi"
+          file "$app/Svoi" | grep arm64
+          zip -qr Svoi-0.4.ipa Payload
+          unzip -t Svoi-0.4.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Svoi-iPhone
+          path: Svoi-0.4.ipa
+          retention-days: 1
