@@ -1,7 +1,7 @@
 name: Build Svoi iPhone
 on:
   push:
-    branches: [ios-0.6]
+    branches: [ios-0.7]
 permissions:
   contents: read
 jobs:
@@ -27,12 +27,13 @@ jobs:
           codesign --verify --strict --verbose "$app"
           xcrun vtool -show-build "$app/Svoi"
           file "$app/Svoi" | grep arm64
-          zip -qr Svoi-0.6.ipa Payload
-          unzip -t Svoi-0.6.ipa
+          zip -qr Svoi-0.7.ipa Payload
+          unzip -t Svoi-0.7.ipa
       - uses: actions/upload-artifact@v4
         with:
           name: Svoi-iPhone
-          path: Svoi-0.6.ipa
+          path: Svoi-0.7.ipa
           retention-days: 1
+
 
 
