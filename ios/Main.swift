@@ -15,9 +15,10 @@ final class App: UIResponder, UIApplicationDelegate {
 }
 
 final class Messenger: UIViewController, WKNavigationDelegate, WKUIDelegate {
-    private let start = URL(string: "https://srisraer.github.io/svoi-chat/?v=5")!
+    private let start = URL(string: "https://srisraer.github.io/svoi-chat/?v=6")!
     private var web: WKWebView!
     private var fallback = false
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask { .portrait }
     override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -75,4 +76,6 @@ final class Messenger: UIViewController, WKNavigationDelegate, WKUIDelegate {
     }
     func webViewWebContentProcessDidTerminate(_ webView:WKWebView){load()}
 }
+
+
 
